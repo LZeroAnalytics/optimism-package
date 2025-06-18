@@ -5,7 +5,7 @@ contract_deployer = import_module("./contracts/contract_deployer.star")
 input_parser = import_module("./package_io/input_parser.star")
 util = import_module("./util.star")
 tx_fuzzer = import_module("./transaction_fuzzer/transaction_fuzzer.star")
-
+faucet = import_module("./faucet_launcher.star")
 
 def launch_l2(
     plan,
@@ -253,7 +253,15 @@ def launch_l2(
         #         network_params.network_id,
         #     )
         #     plan.print("Successfully launched op-blockscout")
-        
+
+        elif additional_service == "faucet":
+            faucet.launch_faucet(
+                plan,
+                network_params.network_id,
+                network_params.faucet_params["private_key"],
+                all_el_contexts[0].ip_addr,
+                all_el_contexts[0].rpc_port_num,
+            )   
         elif additional_service == "tx_fuzzer":
             plan.print("Launching transaction spammer")
             fuzz_target = "http://{0}:{1}".format(

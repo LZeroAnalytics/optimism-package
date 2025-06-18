@@ -34,15 +34,15 @@ optimism_package:
         fjord_time_offset: 0
         granite_time_offset: 0
         fund_dev_accounts: true
-        prefunded_accounts: '{"0x103cF66B8273DC51Ac9a04a2E746fe87c0B4d328": {"balance": "1ETH"}}'
+        prefunded_accounts: '{"0xC6E2e885B7282BCE5F7c9A97a11FeFc0f3a8F9a0": {"balance": "1ETH"}}'
         faucet_params:
-          private_key: 1cdxxxxxxx
+          private_key: 1cdxxxxxx
       batcher_params:
         extra_params: []
       mev_params:
         builder_host: ""
         builder_port: ""
-      additional_services: [blockscout]
+      additional_services: [blockscout, faucet]
       tx_fuzzer_params:
         tx_fuzzer_extra_args: []
   op_contract_deployer_params:
@@ -69,7 +69,7 @@ optimism_package:
 ethereum_package:
   participants:
   - el_type: geth
-    cl_type: lighthouse
+    cl_type: teku
   network_params:
     preset: minimal
     genesis_delay: 5
@@ -83,3 +83,4 @@ ethereum_package:
         }
       }
     '
+  env: dev

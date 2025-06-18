@@ -112,7 +112,10 @@ def run(plan, args={}):
     )
 
     l2s = []
+    plan.print("Optimism args")
+    plan.print(optimism_args)
     for l2_num, chain in enumerate(optimism_args.chains):
+        
         # We filter out the supervisors applicable to this network
         l2_supervisors_params = [
             supervisor_params
